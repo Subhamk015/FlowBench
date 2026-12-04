@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="FlowBench">
 <meta name="application-name" content="FlowBench">
 <meta name="description" content="FlowBench — Calm, offline-ready calendar and task planner.">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>FlowBench — Calendar & Tasks</title>
@@ -46,29 +46,30 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #161715;
-  --surface: #1f201d;
-  --surface2: #272925;
-  --surface3: #30332e;
-  --text: #eeefe9;
-  --muted: #989b92;
-  --line: #2f312c;
-  --line2: #41443d;
-  --accent: #a6c8a9;
-  --accent-hover: #b7d5ba;
-  --accent-soft: #28362b;
-  --blue: #253342;
-  --blue-text: #a6c8ee;
-  --peach: #3b2f27;
-  --peach-text: #e3b28e;
-  --lav: #312c3f;
-  --lav-text: #c3b5eb;
-  --stone: #2b2d29;
-  --stone-text: #b4b7ae;
-  --danger: #e47c74;
-  --danger-soft: #3c2624;
-  --shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 22px 64px rgba(0, 0, 0, 0.52);
+  /* FlowBench monochrome identity: pure black, white and neutral greys. */
+  --bg: #000000;
+  --surface: #0b0b0b;
+  --surface2: #151515;
+  --surface3: #222222;
+  --text: #ffffff;
+  --muted: #a5a5a5;
+  --line: #292929;
+  --line2: #454545;
+  --accent: #ffffff;
+  --accent-hover: #e6e6e6;
+  --accent-soft: #202020;
+  --blue: #202020;
+  --blue-text: #e0e0e0;
+  --peach: #252525;
+  --peach-text: #d8d8d8;
+  --lav: #2a2a2a;
+  --lav-text: #eeeeee;
+  --stone: #303030;
+  --stone-text: #c9c9c9;
+  --danger: #f0f0f0;
+  --danger-soft: #292929;
+  --shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 64px rgba(0, 0, 0, 0.72);
 }
 
 * {
@@ -165,11 +166,12 @@ svg.ico {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
 }
 
-.brand-mark svg {
+.brand-mark img {
   width: 100%;
   height: 100%;
   display: block;
   border-radius: 8px;
+  object-fit: contain;
 }
 
 .brand-name {
@@ -292,7 +294,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .primary-btn {
-  color: #161f18;
+  color: #000000;
 }
 
 
@@ -603,7 +605,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .day.today .day-num {
-  color: #161f18;
+  color: #000000;
 }
 
 .day-events {
@@ -750,7 +752,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .week-head.today strong {
-  color: #161f18;
+  color: #000000;
 }
 
 .week-head.selected {
@@ -890,7 +892,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .agenda-today-pill {
-  color: #161f18;
+  color: #000000;
 }
 
 /* ============================================================================
@@ -1018,7 +1020,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .quick-add button {
-  color: #161f18;
+  color: #000000;
 }
 
 /* Task Rows — Fully Responsive Two-Zone Card on Mobile */
@@ -1075,7 +1077,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .round-check.checked {
-  color: #161f18;
+  color: #000000;
 }
 
 .task-info {
@@ -1530,7 +1532,7 @@ svg.ico {
 }
 
 [data-theme="dark"] .toast-undo {
-  color: #161f18;
+  color: #000000;
 }
 
 @keyframes slideUp {
@@ -1718,13 +1720,7 @@ svg.ico {
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="100" height="100" rx="22" fill="#ffffff"/>
-          <circle cx="50" cy="50" r="35" fill="#0b0b0c"/>
-          <rect x="34.5" y="37" width="11.5" height="25" rx="5.75" transform="rotate(-45 40.25 49.5)" fill="#ffffff"/>
-          <circle cx="56" cy="52" r="5.6" fill="#ffffff"/>
-          <circle cx="69" cy="39" r="5.6" fill="#ffffff"/>
-        </svg>
+        <img src="./icon-512.png" alt="" width="512" height="512">
       </div>
       <span class="brand-name">FlowBench</span>
       <span class="brand-badge">PWA</span>
@@ -1738,13 +1734,7 @@ svg.ico {
           <svg class="ico" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-<input type="file" id="importFile" accept=".json,application/json" class="hidden">
-      <button class="soft-btn" id="importBtn" title="Import JSON backup" aria-label="Import backup">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span class="btn-label-hide-sm">Import</span>
-      </button>
-
-      <button class="soft-btn" id="exportBtn" title="Export JSON backup" aria-label="Export backup">
+<button class="soft-btn" id="exportBtn" title="Export JSON backup" aria-label="Export backup">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span class="btn-label-hide-sm">Export</span>
       </button>
@@ -2016,6 +2006,13 @@ svg.ico {
     }
     tasks = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(tasks)) tasks = [];
+    // Remove only FlowBench's old built-in sample entries; keep real user tasks.
+    const sampleIds = new Set(['fb1', 'fb2', 'fb3', 'fb4']);
+    const cleanTasks = tasks.filter(task => !sampleIds.has(String(task?.id ?? '')));
+    if (cleanTasks.length !== tasks.length) {
+      tasks = cleanTasks;
+      try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch { /* Keep cleaned tasks in memory if storage is unavailable. */ }
+    }
   } catch {
     tasks = [];
   }
@@ -2379,13 +2376,8 @@ svg.ico {
     } else if (tasks.length === 0) {
       $('dayTasks').innerHTML = `
         <div class="empty">
-          Your FlowBench schedule is a blank canvas.<br>Use the quick-add bar above or explore with starter tasks.
-          <div class="empty-actions">
-            <button type="button" class="soft-btn" id="loadSampleBtn">Load starter tasks</button>
-          </div>
+          Your FlowBench schedule is empty.<br>Add your first task using the quick-add bar above or the Task button.
         </div>`;
-      const sampleBtn = $('loadSampleBtn');
-      if (sampleBtn) sampleBtn.onclick = loadSampleTasks;
     } else {
       $('dayTasks').innerHTML = `<div class="empty">No tasks match the current view or filter for this day.</div>`;
     }
@@ -2514,39 +2506,6 @@ svg.ico {
     showToast('Task duplicated');
   }
 
-  function loadSampleTasks() {
-    const today = new Date();
-    const d0 = iso(today);
-    const d1 = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
-    const d2 = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2));
-    const samples = [
-      {
-        id: 'fb1', title: 'Morning focus & weekly priorities', date: d0, time: '09:00', duration: 60,
-        repeat: 'weekly', category: 'Work', priority: 'high', completed: false,
-        details: 'Review top 3 outcomes before checking messages.',
-        subtasks: [{ text: 'Clear inbox', done: true }, { text: 'Outline sprint deliverables', done: false }],
-        reflection: ''
-      },
-      {
-        id: 'fb2', title: '30-minute walk outdoors', date: d0, time: '17:30', duration: 30,
-        repeat: 'daily', category: 'Health', priority: 'normal', completed: false,
-        details: 'Step away from screens and recharge.', subtasks: [], reflection: ''
-      },
-      {
-        id: 'fb3', title: 'Read 25 pages of design book', date: d1, time: '20:00', duration: 45,
-        repeat: 'none', category: 'Study', priority: 'normal', completed: false,
-        details: 'Take brief margin notes on layout hierarchy.', subtasks: [], reflection: ''
-      },
-      {
-        id: 'fb4', title: 'Grocery & meal prep reset', date: d2, time: '11:00', duration: 90,
-        repeat: 'weekly', category: 'Personal', priority: 'low', completed: false,
-        details: 'Fresh produce, oats, and coffee beans.', subtasks: [], reflection: ''
-      }
-    ];
-    tasks.push(...samples);
-    save();
-    showToast('Starter tasks added');
-  }
 
   /* ============================================================================
      6. EVENT LISTENERS & INTERACTIONS
@@ -2828,10 +2787,11 @@ svg.ico {
     localStorage.setItem('flowbench.theme', theme);
     $('themeBtn').innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
     const metaTheme = $('metaThemeColor');
-    if (metaTheme) metaTheme.content = theme === 'dark' ? '#161715' : '#f7f7f5';
+    if (metaTheme) metaTheme.content = theme === 'dark' ? '#000000' : '#f7f7f5';
   }
 
-  const storedTheme = localStorage.getItem('flowbench.theme') || localStorage.getItem('dayline.theme') || 'light';
+  const savedTheme = localStorage.getItem('flowbench.theme') || localStorage.getItem('dayline.theme') || 'light';
+  const storedTheme = savedTheme === 'dark' ? 'dark' : 'light';
   applyTheme(storedTheme);
 
   $('themeBtn').onclick = () => {
@@ -2839,7 +2799,7 @@ svg.ico {
     applyTheme(next);
   };
 
-  // Export & Import JSON
+  // Export JSON backup
   $('exportBtn').onclick = () => {
     const blob = new Blob([JSON.stringify({ app: 'FlowBench', version: 1, exportedAt: new Date().toISOString(), tasks }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -2850,55 +2810,6 @@ svg.ico {
     showToast('FlowBench backup exported');
   };
 
-  $('importBtn').onclick = () => $('importFile').click();
-
-  $('importFile').onchange = e => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const parsed = JSON.parse(String(ev.target?.result || '{}'));
-        const imported = Array.isArray(parsed) ? parsed : parsed.tasks;
-        if (!Array.isArray(imported)) throw new Error('Invalid format');
-        const valid = imported.filter(item => item && typeof item.title === 'string' && typeof item.date === 'string');
-        if (!valid.length) throw new Error('No valid tasks found');
-
-        lastSnapshot = JSON.stringify(tasks);
-        const existingIds = new Set(tasks.map(t => t.id));
-        let addedCount = 0;
-        valid.forEach(item => {
-          const id = item.id && !existingIds.has(item.id)
-            ? item.id
-            : Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-          existingIds.add(id);
-          tasks.push({
-            id,
-            title: item.title.slice(0, 120),
-            date: item.date,
-            time: item.time || '',
-            duration: Number(item.duration) || 60,
-            repeat: item.repeat || 'none',
-            category: CATS.includes(item.category) ? item.category : 'Personal',
-            priority: ['low', 'normal', 'high'].includes(item.priority) ? item.priority : 'normal',
-            details: item.details || '',
-            subtasks: Array.isArray(item.subtasks) ? item.subtasks : [],
-            completed: Boolean(item.completed),
-            reflection: item.reflection || '',
-            created: item.created || Date.now()
-          });
-          addedCount++;
-        });
-        save();
-        showToast(`Imported ${addedCount} task${addedCount === 1 ? '' : 's'}`, true);
-      } catch {
-        showToast('Could not import JSON — invalid backup file.');
-      } finally {
-        $('importFile').value = '';
-      }
-    };
-    reader.readAsText(file);
-  };
 
   // Keyboard Shortcuts
   document.addEventListener('keydown', e => {

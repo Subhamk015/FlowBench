@@ -1,9 +1,8 @@
-const CACHE_NAME = 'flowbench-static-v1';
+const CACHE_NAME = 'flowbench-static-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -30,13 +29,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Keep navigation fresh when online; fall back to the cached app while offline.
+  // Network-first for pages, with an offline cached fallback.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
@@ -44,7 +45,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache app files for quick repeat loads and offline access.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

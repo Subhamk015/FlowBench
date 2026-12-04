@@ -2,13 +2,13 @@
   "id": "./",
   "name": "FlowBench \u2014 Calendar & Tasks",
   "short_name": "FlowBench",
-  "description": "Calm, offline-ready calendar and task planner.",
+  "description": "A minimal calendar and task planner by FlowBench.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f7f5",
-  "theme_color": "#f7f7f5",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "./icon-192.png",
